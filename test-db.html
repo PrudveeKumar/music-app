@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Test</title>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>Database Test</h1>
+    <button onclick="testDB()">Test Database</button>
+    <button onclick="testAuth()">Test Auth</button>
+    <div id="results"></div>
+
+    <script>
+        const supabaseUrl = 'https://eliicslqpmhiwqyfzvnm.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVsaWljc2xxcG1oaXdxeWZ6dm5tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzYxOTA1NDEsImV4cCI6MjA1MTc2NjU0MX0.y8NeflKXfnQ-5LzBHWBAGOkQgXgWYKfNNKW7K5UdByg';
+        
+        const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+        
+        async function testDB() {
+            document.getElementById('results').innerHTML = 'Testing database...';
+            
+            try {
+                const { data, error } = await supabase
+                    .from('user_profiles')
+                    .select('*');
+                
+                document.getElementById('results').innerHTML = 
+                    '<h3>Database Test Results:</h3>' +
+                    '<p>Error: ' + JSON.stringify(error) + '</p>' +
+                    '<p>Data: ' + JSON.stringify(data) + '</p>';
+            } catch (e) {
+                document.getElementById('results').innerHTML = 
+                    '<h3>Exception:</h3>' + e.message;
+            }
+        }
+        
+        async function testAuth() {
+            document.getElementById('results').innerHTML = 'Testing auth...';
+            
+            const { data, error } = await supabase.auth.signInWithOAuth({
+                provider: 'google'
+            });
+            
+            document.getElementById('results').innerHTML = 
+                '<h3>Auth Test Results:</h3>' +
+                '<p>Error: ' + JSON.stringify(error) + '</p>' +
+                '<p>Data: ' + JSON.stringify(data) + '</p>';
+        }
+    </script>
+</body>
+</html>
